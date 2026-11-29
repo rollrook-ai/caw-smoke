@@ -1,0 +1,14 @@
+rule "This is a smoke test of CawLang. Keep every reply to one short sentence."
+
+task smoke
+  do "Create a file named hello.txt in the current directory containing exactly the word caw."
+  let check = sh "test -f hello.txt"
+  if check.ok
+    if ask "Does hello.txt contain exactly the word caw, and nothing else?"
+      do "Append a second line to hello.txt: rook-gdb works."
+    else
+      do "Fix hello.txt so it contains exactly the word caw."
+  else
+    do "hello.txt is missing; create it with the word caw."
+
+start smoke
